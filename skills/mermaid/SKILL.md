@@ -62,15 +62,18 @@ rendered and shown, and the source is printed only when they ask for it.
 
 ## When the server is missing
 
-The renderer is an MCP server (`mermaid-render-mcp`, MIT), not part of this folder. Install
-it once:
+The renderer is an MCP server (`mermaid-render-mcp`, MIT), not part of this folder. The
+plugin configures it automatically. For a manual install, from a checkout of this repo:
 
 ```bash
-claude mcp add mermaid -- npx -y mermaid-render-mcp@1.3.0
+claude mcp add mermaid -- node "$(pwd)/bin/mermaid-server.mjs"
 ```
 
-The first run downloads headless Chromium (~150 MB); set `PUPPETEER_EXECUTABLE_PATH` to
-use an existing Chrome. Without the server, write the Mermaid source to a `.mmd` file,
+That launcher runs the package's real `server.js`; its `npx` bin is a symlink that exits
+before the MCP handshake under Node 22. The launcher installs the pinned 1.3.0 into a
+cache on first use, reusing an existing Chrome or Chromium when it finds one (otherwise
+npm downloads a browser, ~150 MB; set `PUPPETEER_EXECUTABLE_PATH` to choose one).
+Without the server, write the Mermaid source to a `.mmd` file,
 tell the user the diagram is ready as source, and give them the install command — never
 silently skip the image.
 

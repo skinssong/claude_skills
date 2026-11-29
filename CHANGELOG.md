@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 — 2026-11-29
+
+- Point the mermaid skill's manual-install instructions at the launcher and
+  explain why the package's `npx` command fails on Node 22.
+
 ## 0.1.1 — 2026-11-29
 
 - Launch the renderer through `bin/mermaid-server.mjs`, which runs the
