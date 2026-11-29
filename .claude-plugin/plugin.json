@@ -1,0 +1,22 @@
+{
+  "name": "claude-skills",
+  "version": "0.1.0",
+  "description": "Two Claude Code skills: debrief reviews the last exchange; mermaid renders focused, colored diagrams through the mermaid MCP server.",
+  "author": {
+    "name": "skinssong"
+  },
+  "homepage": "https://github.com/skinssong/claude_skills",
+  "repository": "https://github.com/skinssong/claude_skills",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "claude-plugin",
+    "skills",
+    "debrief",
+    "mermaid",
+    "diagrams",
+    "svg",
+    "mcp"
+  ],
+  "mcpServers": "./.mcp.json"
+}

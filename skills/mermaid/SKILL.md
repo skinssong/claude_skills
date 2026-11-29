@@ -19,15 +19,16 @@ rendered and shown, and the source is printed only when they ask for it.
 2. **Render it** with the `mermaid` MCP tool `render_diagram`:
 
    - `syntax` — the diagram definition.
-   - `format` — `svg` by default. `pdf` for print; `drawio` only for flowcharts that must
-     be edited by hand. `png` **only if the server can produce it**: the bundled
-     mermaid-cli 12 rejects the `width` flag the server passes, so a PNG render fails with
-     `unknown option '-w'` — write the SVG and rasterise it locally (headless Chrome at
-     `--force-device-scale-factor=2` is enough) instead of retrying.
+   - `format` — `svg` by default. `png` for a bitmap, `pdf` for print; `drawio` only for
+     flowcharts that must be edited by hand. The pinned renderer (`mermaid-render-mcp@1.3.0`)
+     resolves mermaid-cli 11 and supports PNG and PDF. If an existing install resolves
+     mermaid-cli 12, it removed the `-w` and `--pdfFit` flags and those formats fail with
+     `unknown option` — write the SVG and rasterise or convert it locally instead of
+     retrying.
    - `output_path` — an absolute path inside the user's project. Never leave the only copy
      in a temp directory.
-   - `theme` — `default`, `dark`, `neutral` or `forest`; `background` — a CSS colour. Leave
-     them at the defaults unless the diagram must match a document's palette.
+   - `theme` — `neutral` when you use explicit `classDef`/`style` colours; otherwise
+     `default`, `dark` or `forest` to match the document. `background` — a CSS colour.
 
 3. **Confirm the file exists** and is non-trivial in size, then show it with the file-send
    tool. If the render returns an error, the message usually names the offending line —
@@ -50,9 +51,12 @@ rendered and shown, and the source is printed only when they ask for it.
   sentences, write the sentences.
 - **One idea per node.** Labels are phrases, not paragraphs; break long ones with `<br/>`.
 - **Order the eye**: left to right for processes, top to bottom for hierarchies.
-- **Colour sparingly.** Use `classDef` for at most three roles (input, decision, output)
-  and keep the theme's text colour.
-- **No legend inside the diagram** when the labels already say what things are.
+- **Show the core.** Aim for roughly 5-9 nodes: the ideas and flows that carry the
+  point. Group incidental details into a few labeled nodes or subgraphs; do not draw
+  every component unless the user asks for a complete map.
+- **Colour by layer or role.** Use `classDef` or `style` with a small accessible palette
+  and pass `theme: "neutral"` so the colours stay readable. Add a short legend when more
+  than three colours carry meaning.
 - **Get the structure right before dressing it** — nodes and edges first, then classes
   and themes.
 
@@ -62,9 +66,13 @@ The renderer is an MCP server (`mermaid-render-mcp`, MIT), not part of this fold
 it once:
 
 ```bash
-claude mcp add mermaid -- npx -y mermaid-render-mcp
+claude mcp add mermaid -- npx -y mermaid-render-mcp@1.3.0
 ```
 
-The first run downloads headless Chromium (~150 MB). Without the server, write the Mermaid
-source to a `.mmd` file, tell the user the diagram is ready as source, and give them the
-install command — never silently skip the image.
+The first run downloads headless Chromium (~150 MB); set `PUPPETEER_EXECUTABLE_PATH` to
+use an existing Chrome. Without the server, write the Mermaid source to a `.mmd` file,
+tell the user the diagram is ready as source, and give them the install command — never
+silently skip the image.
+
+Third-party licenses and the browser note:
+https://github.com/skinssong/claude_skills/blob/main/THIRD_PARTY_NOTICES.md

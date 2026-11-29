@@ -22,4 +22,4 @@ for dir in "$repo"/skills/*/; do
 done
 
 printf '\nThe mermaid skill needs its renderer once:\n'
-printf '  claude mcp add mermaid -- npx -y mermaid-render-mcp\n'
+printf '  claude mcp add mermaid -- npx -y mermaid-render-mcp@1.3.0\n'

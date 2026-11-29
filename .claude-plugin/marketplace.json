@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-skills",
+  "description": "A debrief skill for reviewing an exchange and a mermaid skill for rendering diagrams as images.",
+  "owner": {
+    "name": "skinssong"
+  },
+  "plugins": [
+    {
+      "name": "claude-skills",
+      "description": "Review the last exchange with debrief, and render focused, colored Mermaid diagrams as images through the pinned mermaid MCP server.",
+      "author": {
+        "name": "skinssong"
+      },
+      "category": "development",
+      "source": "./",
+      "homepage": "https://github.com/skinssong/claude_skills"
+    }
+  ]
+}
