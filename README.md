@@ -43,6 +43,15 @@ drawing rules that keep a diagram from becoming a wall of boxes.
 
 ![A sequence diagram rendered to an image: User asks Claude, Claude calls the mermaid server, the file is written](skills/mermaid/docs/sequence.png)
 
+### Default vs. the skill
+
+![Two diagrams of the same architecture: stock Mermaid on the left with uniform lavender nodes and smooth curves; the skill's version on the right with blue clients, green services, orange data stores and neo-style edges](skills/mermaid/docs/style-comparison.png)
+
+Stock Mermaid fills every node the same lavender. The skill adds role colors, a neutral
+theme, and a 5–9 core-node limit; this example already fits, so nothing is collapsed. The
+left panel uses the pinned Mermaid 11 renderer. The right panel shows the same rules with
+Mermaid 12's `neo` edges, while the plugin's 1.3.0 pin keeps the smooth curves.
+
 The renderer itself is a third-party MCP server,
 [`mermaid-render-mcp`](https://github.com/tci-nebula/mermaid-mcp) (MIT); this folder holds
 the instructions and conventions, not the server. The plugin below starts the pinned
