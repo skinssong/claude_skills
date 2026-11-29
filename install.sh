@@ -22,4 +22,6 @@ for dir in "$repo"/skills/*/; do
 done
 
 printf '\nThe mermaid skill needs its renderer once:\n'
-printf '  claude mcp add mermaid -- npx -y mermaid-render-mcp@1.3.0\n'
+printf '  claude mcp add mermaid -- node "%s/bin/mermaid-server.mjs"\n' "$repo"
+printf 'To warm the renderer install before first use:\n'
+printf '  node "%s/bin/mermaid-server.mjs" --install\n' "$repo"

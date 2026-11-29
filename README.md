@@ -46,17 +46,33 @@ drawing rules that keep a diagram from becoming a wall of boxes.
 The renderer itself is a third-party MCP server,
 [`mermaid-render-mcp`](https://github.com/tci-nebula/mermaid-mcp) (MIT); this folder holds
 the instructions and conventions, not the server. The plugin below starts the pinned
-version automatically. For a manual install:
+version automatically through [`bin/mermaid-server.mjs`](bin/mermaid-server.mjs). For a
+manual install, point Claude at the same launcher:
 
 ```bash
-claude mcp add mermaid -- npx -y mermaid-render-mcp@1.3.0
+claude mcp add mermaid -- node "$(pwd)/bin/mermaid-server.mjs"
 ```
 
-The first run downloads headless Chromium (~150 MB); set `PUPPETEER_EXECUTABLE_PATH` to
-use an existing Chrome instead. The pinned 1.3.0 resolves mermaid-cli 11, which supports
-PNG and PDF. If an existing install resolves mermaid-cli 12, that release removed the
-`-w` and `--pdfFit` flags the server passes; render SVG and rasterise or convert it
-locally, or pin mermaid-cli 11.
+The launcher runs the package's real `server.js` rather than its `npx` bin shim. The shim
+is a symlink, and under Node 22 the package's entry check treats the symlink as an import
+and exits before the MCP handshake, so `npx -y mermaid-render-mcp` fails even though the
+server itself is fine.
+
+On first launch the launcher reuses a compatible 1.3.0 install already in the npx cache,
+or installs `mermaid-render-mcp@1.3.0` into
+`~/.cache/claude-skills/mermaid-render-mcp/1.3.0` (override the cache root with
+`XDG_CACHE_HOME`). That npm step can take a few minutes, longer than Claude's MCP health
+check, so you can warm it first:
+
+```bash
+node bin/mermaid-server.mjs --install
+```
+
+It uses an existing Chrome or Chromium when it finds one and otherwise lets npm download
+a browser (~150 MB); set `PUPPETEER_EXECUTABLE_PATH` to choose a browser yourself. The
+pinned 1.3.0 resolves mermaid-cli 11, which supports PNG and PDF. If an existing install
+resolves mermaid-cli 12, that release removed the `-w` and `--pdfFit` flags the server
+passes; render SVG and rasterise or convert it locally, or pin mermaid-cli 11.
 
 Third-party licenses, dependency terms, and the browser note are in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
@@ -82,11 +98,15 @@ claude --plugin-dir /path/to/claude-skills
 The plugin starts the pinned renderer itself, so no separate `claude mcp add` is needed.
 If you already have an MCP server named `mermaid`, use one or the other, not both.
 
+If the plugin's MCP server shows a failed connection on first install, the renderer's npm
+install probably outlived Claude's health check. Let it finish once with the command above,
+then reconnect the server or restart Claude.
+
 ### Manual skills and MCP
 
 ```bash
 ./install.sh
-claude mcp add mermaid -- npx -y mermaid-render-mcp@1.3.0
+claude mcp add mermaid -- node "$(pwd)/bin/mermaid-server.mjs"
 ```
 
 `install.sh` symlinks each folder under `skills/` into `~/.claude/skills/`, so edits in
@@ -102,7 +122,9 @@ place.
 .claude-plugin/
   plugin.json      Plugin metadata
   marketplace.json Self-hosted marketplace entry
-.mcp.json          Pinned mermaid MCP server
+.mcp.json          Mermaid MCP server entry
+bin/
+  mermaid-server.mjs  Resolves a pinned renderer install and runs its server.js
 skills/
   debrief/       SKILL.md · scripts/ · reference/ · example/build/ · docs/
   mermaid/       SKILL.md · docs/

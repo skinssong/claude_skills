@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "mermaid": {
-      "command": "npx",
-      "args": ["-y", "mermaid-render-mcp@1.3.0"]
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/bin/mermaid-server.mjs"]
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "claude-skills",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Two Claude Code skills: debrief reviews the last exchange; mermaid renders focused, colored diagrams through the mermaid MCP server.",
   "author": {
     "name": "skinssong"

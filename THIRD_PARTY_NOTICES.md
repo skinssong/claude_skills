@@ -4,9 +4,10 @@ This repository contains skill instructions. It does not include the Mermaid
 renderer, its dependencies, or a browser.
 
 The `mermaid` skill launches the published package
-[`mermaid-render-mcp`](https://github.com/tci-nebula/mermaid-mcp) with `npx`.
-That package and everything it installs remain third-party software under their
-own licenses.
+[`mermaid-render-mcp`](https://github.com/tci-nebula/mermaid-mcp) through the
+launcher in `bin/mermaid-server.mjs`. The launcher either reuses an existing
+1.3.0 install or installs it with npm into a cache directory. The package and
+everything it installs remain third-party software under their own licenses.
 
 ## Renderer
 
